@@ -1,0 +1,11 @@
+{% extends 'courseinfo/base.html' %}
+{% block content %}
+    <h2>Refuse Delete: {{ course }}</h2>
+    <p style="color: red;">This course cannot be deleted because it has the following sections:</p>
+    <ul>
+        {% for section in sections %}
+            <li><a href="{{ section.get_absolute_url }}">{{ section }}</a></li>
+        {% endfor %}
+    </ul>
+    <p><a href="{{ course.get_absolute_url }}">Return to Course Detail</a></p>
+{% endblock %}

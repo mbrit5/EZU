@@ -1,0 +1,5 @@
+1. We can customize the Django Admin to act as a "control center" to verify that our urls.py and views.py are actually pulling the right data into our templates.
+
+2a) By customizing list_display in admin.py, we can show the Primary Key (PK) and foreign keys (like which Instructor is tied to which Section) directly in the list view. This makes it much easier to verify that the links we are building in our custom templates are pointing to the correct database records.
+b) Adding a get_absolute_url method to our models automatically adds a "View on Site" button in the Admin. This is the fastest way to test if our urls.py patterns and detail views are working. Instead of searchin for a specific page in our app, we can jump straight from the Admin record to our custom-built page.
+

@@ -1,0 +1,11 @@
+{% extends 'courseinfo/base.html' %}
+{% block content %}
+    <h2>Refuse Delete: {{ semester }}</h2>
+    <p style="color: red;">This semester cannot be deleted because it has the following sections:</p>
+    <ul>
+        {% for semester in semester %}
+            <li><a href="{{ semester.get_absolute_url }}">{{ semester }}</a></li>
+        {% endfor %}
+    </ul>
+    <p><a href="{{ semester.get_absolute_url }}">Return to Semester Detail</a></p>
+{% endblock %}

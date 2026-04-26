@@ -1,0 +1,12 @@
+One of the main challenges I came across during this weeks assignmetn was checking if the "create" and "update" views were correctly implemented and handeled the data for the Section and registration Models.
+A possible way to help with this issue is customizing the ModelAdmin class to have a 'list_display' and 'list_filter'.
+Adding columns for foreign keys (such as Semester or Course) and filters for specific data that is being searched for. It
+would be efficient when it comes to verifying if the create form was successfully created.
+
+Testing the "Delete" and "Refuse Delete" logic often requires deleting several Registration records to "clear the path" so a Student or Section can be removed. Doing this one-by-one is tedious.
+By adding a custom "action" to the Registration Admin, we can select multiple students and drop them from a section (or delete their registrations) with two clicks. This makes resetting the database state for
+a new round of testing much faster than using the standard per-item delete forms.
+This involves writing a simple function in admin.py and adding it to the actions list of the RegistrationAdmin class.
+
+These customizations transform the Django Admin from a simple data entry tool into a powerful debugging dashboard. By implementing
+list enhancements and inlines, the development team can maintain higher data integrity and reduce the time spent on manual testing cycles.

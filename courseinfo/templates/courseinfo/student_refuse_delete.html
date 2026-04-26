@@ -1,0 +1,29 @@
+{% extends 'courseinfo/base.html' %}
+
+{% block title %}
+    Refuse Delete - {{ student }}
+{% endblock %}
+
+{% block content %}
+    <h2>Refuse Delete: {{ student }}</h2>
+
+    <p style="color: red;">
+        This student cannot be deleted because they are currently enrolled in the following registrations:
+    </p>
+
+    <ul>
+        {% for registration in registration_list %}
+            <li>
+                <a href="{{ registration.get_absolute_url }}">{{ registration }}</a>
+            </li>
+        {% endfor %}
+    </ul>
+
+    <p>
+        You must delete these registrations before you can delete this student record.
+    </p>
+
+    <p>
+        <a href="{{ student.get_absolute_url }}">Return to Student Detail</a>
+    </p>
+{% endblock %}
